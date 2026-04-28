@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#020B18"/>
+<title>AI Meta BNB — Earn Smart. Build Network.</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   AI META BNB — PREMIUM WEB3 DASHBOARD
+   ═══════════════════════════════════════════ */
+:root{
+  --bg:       #020B18;
+  --bg1:      #050F1F;
+  --bg2:      #091525;
+  --bg3:      #0D1E35;
+  --card:     rgba(9,21,37,0.85);
+  --gold:     #F5C842;
+  --gold2:    #FFD700;
+  --golddim:  rgba(245,200,66,0.12);
+  --blue:     #00D4FF;
+  --blue2:    #0099CC;
+  --bluedim:  rgba(0,212,255,0.1);
+  --green:    #00E676;
+  --red:      #FF4757;
+  --orange:   #FF9F43;
+  --purple:   #A29BFE;
+  --text:     #E8F4FD;
+  --text2:    #8BAABB;
+  --text3:    #4A6A80;
+  --border:   rgba(0,212,255,0.12);
+  --border2:  rgba(245,200,66,0.2);
+  --radius:   16px;
+  --radius2:  24px;
+  --glow-b:   0 0 30px rgba(0,212,255,0.25);
+  --glow-g:   0 0 30px rgba(245,200,66,0.3);
+  --font:     'Manrope',sans-serif;
+  --font-h:   'Manrope',sans-serif;
+  --font-m:   'Manrope',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;overflow-x:hidden;min-height:100vh}
+a,button,input,select,textarea{touch-action:manipulation}
+button,input,select,textarea{font:inherit}
+img{max-width:100%;display:block}
+::selection{background:rgba(0,212,255,0.25)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg1)}::-webkit-scrollbar-thumb{background:rgba(0,212,255,0.3);border-radius:2px}
+
+/* ── CANVAS ── */
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+
+/* ── LAYOUT ── */
+.page{position:relative;z-index:1}
+
+/* ══ HEADER ══ */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(2,11,24,0.9);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;height:68px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.hdr-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.hdr-logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 16px rgba(245,200,66,.45)}
+.hdr-logo-text{font-family:var(--font-h);font-size:1.08rem;font-weight:800;letter-spacing:-0.2px;color:var(--text)}
+.hdr-logo-text span{color:var(--gold)}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.net-pill{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;background:rgba(0,230,118,0.08);border:1px solid rgba(0,230,118,0.2);font-size:12px;color:var(--green);font-family:var(--font-m);font-weight:500}
+.net-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.btn-connect{display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:12px;border:1px solid var(--border2);background:var(--golddim);color:var(--gold);font-family:var(--font-h);font-size:13px;font-weight:700;cursor:pointer;transition:all .25s;letter-spacing:.3px}
+.btn-connect:hover{background:rgba(245,200,66,.2);box-shadow:var(--glow-g)}
+.addr-badge{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--border);font-family:var(--font-m);font-size:12px;color:var(--blue);cursor:pointer}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text2);border-radius:2px;transition:.3s}
+
+/* ══ HERO / LANDING ══ */
+#landing{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 68px);padding:60px 24px;text-align:center;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:30px;background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.25);font-size:12px;color:var(--gold);font-family:var(--font-m);font-weight:500;letter-spacing:1px;margin-bottom:28px;animation:fadeUp .8s ease both}
+.hero-title{font-family:var(--font-h);font-size:clamp(2rem,5.4vw,4.2rem);font-weight:800;line-height:1.05;letter-spacing:-1.2px;margin-bottom:20px;animation:fadeUp .8s .1s ease both}
+.hero-title .line2{color:var(--gold)}
+.hero-title .line3{background:linear-gradient(135deg,var(--blue),var(--blue2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{font-size:.96rem;color:var(--text2);max-width:560px;line-height:1.65;margin-bottom:40px;animation:fadeUp .8s .2s ease both}
+.hero-pills{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:48px;animation:fadeUp .8s .3s ease both}
+.hpill{display:flex;align-items:center;gap:7px;padding:10px 18px;border-radius:12px;background:var(--bg2);border:1px solid var(--border);font-size:13px;font-weight:500}
+.hpill span.ic{font-size:16px}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s .4s ease both}
+.btn-primary{padding:14px 32px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#E6B800);color:#000;font-family:var(--font-h);font-size:14px;font-weight:800;border:none;cursor:pointer;transition:all .3s;letter-spacing:.15px;position:relative;overflow:hidden}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.2),transparent);transform:translateX(-100%);transition:.5s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(245,200,66,.5)}
+.btn-primary:hover::after{transform:translateX(100%)}
+.btn-secondary{padding:13px 28px;border-radius:14px;background:var(--bluedim);border:1px solid rgba(0,212,255,.3);color:var(--blue);font-family:var(--font-h);font-size:14px;font-weight:700;cursor:pointer;transition:all .3s}
+.btn-secondary:hover{background:rgba(0,212,255,.15);box-shadow:var(--glow-b);transform:translateY(-2px)}
+
+/* ══ STATS STRIP ══ */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ss-item{padding:20px;text-align:center;background:var(--bg1)}
+.ss-val{font-family:var(--font-h);font-size:1.42rem;font-weight:800;color:var(--gold)}
+.ss-lbl{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+
+/* ══ REGISTER SECTION ══ */
+#register-section{padding:60px 24px;max-width:600px;margin:0 auto}
+.section-label{font-size:11px;font-family:var(--font-m);color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:var(--font-h);font-size:1.75rem;font-weight:800;line-height:1.1;margin-bottom:8px}
+.section-sub{color:var(--text2);margin-bottom:32px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:28px;position:relative;overflow:hidden;backdrop-filter:blur(12px)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent)}
+.inp-label{font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;display:block}
+.inp{width:100%;padding:13px 16px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:var(--font-m);font-size:13px;outline:none;transition:.25s;-webkit-appearance:none}
+.inp:focus{border-color:rgba(0,212,255,.5);background:rgba(0,212,255,.04);box-shadow:0 0 0 3px rgba(0,212,255,.08)}
+.inp::placeholder{color:var(--text3)}
+.inp-row{display:flex;gap:12px;align-items:flex-end}
+.inp-row .inp-grp{flex:1}
+.inp-grp{margin-bottom:20px}
+.inp-suffix{padding:13px 16px;border-radius:12px;background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.2);color:var(--gold);font-family:var(--font-m);font-size:13px;font-weight:700;white-space:nowrap}
+.btn-full{width:100%;padding:15px;border-radius:14px;font-family:var(--font-h);font-size:14px;font-weight:800;border:none;cursor:pointer;transition:all .3s;letter-spacing:.15px}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#E6B800);color:#000}
+.btn-gold:hover{box-shadow:var(--glow-g);transform:translateY(-1px)}
+.btn-blue{background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.3);color:var(--blue)}
+.btn-blue:hover{background:rgba(0,212,255,.2);box-shadow:var(--glow-b)}
+.btn-red{background:rgba(255,71,87,.1);border:1px solid rgba(255,71,87,.3);color:var(--red)}
+.btn-red:hover{background:rgba(255,71,87,.2)}
+.btn-sm{padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;font-family:var(--font-h);border:none;cursor:pointer;transition:all .25s}
+.divider{height:1px;background:var(--border);margin:24px 0}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.info-row:last-child{border:none}
+.info-key{font-size:13px;color:var(--text2)}
+.info-val{font-family:var(--font-m);font-size:13px;font-weight:500;color:var(--text)}
+.info-val.gold{color:var(--gold)}
+.info-val.blue{color:var(--blue)}
+.info-val.green{color:var(--green)}
+.info-val.red{color:var(--red)}
+
+/* ══ DASHBOARD ══ */
+#dashboard{display:none;padding:34px 24px 90px;max-width:1320px;margin:0 auto}
+.dash-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(320px,.9fr);gap:18px;margin-bottom:22px}
+.dash-hero-card,.dash-side-stack{background:var(--card);border:1px solid var(--border);border-radius:30px;backdrop-filter:blur(16px);position:relative;overflow:hidden}
+.dash-hero-card{padding:28px;background:
+  radial-gradient(circle at top left,rgba(245,200,66,.16),transparent 34%),
+  radial-gradient(circle at bottom right,rgba(0,212,255,.12),transparent 42%),
+  linear-gradient(135deg,rgba(9,21,37,.96),rgba(5,15,31,.92))}
+.dash-hero-card::before,.dash-side-stack::before,.dashboard-panel::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.04),transparent 40%);pointer-events:none}
+.dh-top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:24px}
+.dh-kicker{font-size:11px;font-family:var(--font-m);letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.dh-title{font-family:var(--font-h);font-size:clamp(1.6rem,3.3vw,2.5rem);line-height:1.02;letter-spacing:-.8px;max-width:560px}
+.dh-title span{color:var(--gold)}
+.dh-sub{max-width:560px;font-size:12px;color:var(--text2);margin-top:12px}
+.dh-pill{padding:10px 14px;border-radius:16px;border:1px solid rgba(245,200,66,.18);background:rgba(245,200,66,.08);font-family:var(--font-m);font-size:12px;color:var(--gold);white-space:nowrap}
+.dh-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dh-stat{padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.dh-stat-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-family:var(--font-m)}
+.dh-stat-value{margin-top:6px;font-family:var(--font-h);font-size:1.18rem;font-weight:800;color:var(--text)}
+.dh-stat-value.gold{color:var(--gold)}
+.dh-stat-value.blue{color:var(--blue)}
+.dh-stat-value.green{color:var(--green)}
+.dash-side-stack{display:grid;gap:0}
+.dash-side-card{padding:22px 24px;position:relative}
+.dash-side-card + .dash-side-card{border-top:1px solid rgba(255,255,255,.06)}
+.dsc-label{font-size:11px;font-family:var(--font-m);letter-spacing:1.4px;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.dsc-value{font-family:var(--font-h);font-size:1.65rem;line-height:1;color:var(--gold);font-weight:800}
+.dsc-sub{font-size:13px;color:var(--text2);margin-top:8px}
+.dashboard-main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);gap:18px;align-items:start}
+.dashboard-primary,.dashboard-sidebar{display:grid;gap:18px}
+.dashboard-panel{background:var(--card);border:1px solid var(--border);border-radius:28px;padding:22px;position:relative;overflow:hidden;backdrop-filter:blur(16px)}
+.dashboard-panel.gold-panel{border-color:rgba(245,200,66,.18);box-shadow:0 12px 40px rgba(245,200,66,.08)}
+.dashboard-panel.mobile-priority{order:-2}
+.panel-title{font-family:var(--font-h);font-size:1rem;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.stat-card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));border:1px solid var(--border);border-radius:24px;padding:22px 20px;position:relative;overflow:hidden;transition:.3s;cursor:default;backdrop-filter:blur(12px)}
+.stat-card:hover{border-color:rgba(0,212,255,.25);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.stat-card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(0,212,255,.04),transparent 60%);pointer-events:none}
+.stat-card.gold-accent{border-color:rgba(245,200,66,.18)}
+.stat-card.gold-accent::after{background:radial-gradient(circle at top right,rgba(245,200,66,.05),transparent 60%)}
+.sc-icon{font-size:1.5rem;margin-bottom:10px;line-height:1}
+.sc-val{font-family:var(--font-h);font-size:1.28rem;font-weight:800;color:var(--text);line-height:1.1;margin-bottom:4px}
+.sc-val.gold{color:var(--gold)}
+.sc-val.blue{color:var(--blue)}
+.sc-val.green{color:var(--green)}
+.sc-lbl{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;font-weight:500}
+.sc-sub{font-size:12px;color:var(--text2);margin-top:6px;font-family:var(--font-m)}
+.sc-badge{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.5px}
+.badge-active{background:rgba(0,230,118,.12);color:var(--green);border:1px solid rgba(0,230,118,.25)}
+.badge-inactive{background:rgba(255,71,87,.1);color:var(--red);border:1px solid rgba(255,71,87,.2)}
+
+/* ── LIVE ROI TICKER ── */
+.roi-ticker{background:linear-gradient(135deg,rgba(0,212,255,.06),rgba(245,200,66,.04));border:1px solid var(--border);border-radius:28px;padding:24px 28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;position:relative;overflow:hidden}
+.roi-ticker::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--gold),var(--blue));animation:shimmer 3s linear infinite}
+@keyframes shimmer{0%{background-position:-200%}100%{background-position:200%}}
+.rt-left{}
+.rt-live-label{font-size:11px;font-family:var(--font-m);color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.rt-live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:blink 1.5s infinite}
+.rt-amount{font-family:var(--font-h);font-size:2.1rem;font-weight:800;color:var(--green);letter-spacing:-.6px;line-height:1}
+.rt-rates{display:flex;gap:20px;margin-top:10px;flex-wrap:wrap}
+.rt-rate{text-align:center}
+.rt-rate-val{font-family:var(--font-m);font-size:13px;color:var(--blue);font-weight:700}
+.rt-rate-lbl{font-size:11px;color:var(--text3);margin-top:1px}
+.rt-right{text-align:center;min-width:160px}
+.rt-timer-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.rt-timer{font-family:var(--font-h);font-size:1.5rem;font-weight:800;color:var(--gold);letter-spacing:1px}
+.rt-timer.claimable{color:var(--green);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.rt-claim-val{font-family:var(--font-m);font-size:13px;color:var(--text2);margin-top:4px}
+
+/* ── BONUS CARD ── */
+.bonus-card{background:linear-gradient(135deg,rgba(245,200,66,.08),rgba(245,200,66,.02));border:1px solid var(--border2);border-radius:28px;padding:24px;position:relative;overflow:hidden}
+.bonus-card::before{content:'FREE $100 BONUS';position:absolute;top:-8px;right:16px;background:linear-gradient(135deg,var(--gold),#E6B800);color:#000;font-size:10px;font-weight:800;padding:4px 14px;border-radius:0 0 10px 10px;letter-spacing:1px;font-family:var(--font-h);max-width:calc(100% - 32px);white-space:normal;text-align:center}
+.bc-top{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.bc-icon{font-size:2.4rem;line-height:1}
+.bc-copy{flex:1 1 260px;min-width:0}
+.bc-title{font-family:var(--font-h);font-size:clamp(.98rem,2.4vw,1.1rem);font-weight:800;color:var(--gold);line-height:1.15;overflow-wrap:anywhere}
+.bc-sub{font-size:13px;color:var(--text2);margin-top:2px;overflow-wrap:anywhere}
+.bc-claim-btn{margin-left:auto;flex:0 1 180px;min-width:140px}
+.bc-live{font-family:var(--font-h);font-size:clamp(1.45rem,6vw,2.2rem);font-weight:800;color:var(--gold);line-height:1.02;margin:12px 0 6px;letter-spacing:-.5px;overflow-wrap:anywhere;word-break:break-word}
+.bc-live-sub{font-size:12px;color:var(--text3);font-family:var(--font-m);text-transform:uppercase;letter-spacing:1px;overflow-wrap:anywhere}
+.bc-progress{margin:16px 0}
+.bc-bar-track{height:10px;background:rgba(255,255,255,.06);border-radius:5px;overflow:hidden}
+.bc-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:5px;transition:width 1s ease;position:relative}
+.bc-bar-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:barshine 2s linear infinite}
+@keyframes barshine{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+.bc-labels{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--text3);font-family:var(--font-m)}
+.bc-countdown{font-family:var(--font-m);font-size:12px;color:var(--text2);margin-top:8px;overflow-wrap:anywhere}
+.bc-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bc-metric{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);min-width:0}
+.bc-metric-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.9px;font-family:var(--font-m)}
+.bc-metric-val{margin-top:4px;font-family:var(--font-h);font-size:clamp(.92rem,3.1vw,1.05rem);font-weight:800;color:var(--text);line-height:1.1;overflow-wrap:anywhere;word-break:break-word}
+.bc-metric-val.gold{color:var(--gold)}
+.bc-metric-val.green{color:var(--green)}
+.bc-metric-val.blue{color:var(--blue)}
+
+/* ── CAP PROGRESS ── */
+.cap-card{background:var(--card);border:1px solid var(--border);border-radius:28px;padding:24px;backdrop-filter:blur(12px)}
+.cap-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.cap-title{font-family:var(--font-h);font-size:1rem;font-weight:800}
+.cap-pct{font-family:var(--font-m);font-size:1.2rem;font-weight:700;color:var(--blue)}
+.cap-track{height:12px;background:rgba(255,255,255,.05);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.cap-fill{height:100%;background:linear-gradient(90deg,var(--blue),#0066FF);border-radius:6px;transition:width 1.2s ease}
+.cap-meta{display:flex;justify-content:space-between;font-size:12px;font-family:var(--font-m);color:var(--text3)}
+
+/* ── ACTIVATION ── */
+.activation-card{background:var(--card);border:1px solid var(--border);border-radius:28px;padding:24px;backdrop-filter:blur(12px)}
+.act-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.act-status-dot{width:12px;height:12px;border-radius:50%}
+.act-status-dot.active{background:var(--green);box-shadow:0 0 10px var(--green)}
+.act-status-dot.inactive{background:var(--red)}
+.act-title{font-family:var(--font-h);font-size:1rem;font-weight:800}
+.act-track{height:10px;background:rgba(255,255,255,.05);border-radius:5px;overflow:hidden;margin:12px 0}
+.act-fill{height:100%;border-radius:5px;transition:width 1s ease}
+.act-fill.green{background:linear-gradient(90deg,var(--green),#00C853)}
+.act-fill.orange{background:linear-gradient(90deg,var(--orange),var(--gold))}
+.act-breakdown{display:grid;gap:8px;margin-top:14px}
+.act-line{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:8px 0;border-top:1px solid rgba(255,255,255,.05)}
+.act-line:first-child{border-top:none;padding-top:0}
+.act-line-label{color:var(--text3)}
+.act-line-val{color:var(--text);font-family:var(--font-m);text-align:right}
+.act-line-val.gold{color:var(--gold)}
+.act-line-val.green{color:var(--green)}
+.act-line-val.blue{color:var(--blue)}
+
+/* ── ACTIONS GRID ── */
+.actions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.action-card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015));border:1px solid var(--border);border-radius:24px;padding:22px;backdrop-filter:blur(12px)}
+.ac-title{font-family:var(--font-h);font-size:.95rem;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.ac-title .ic{font-size:1.2rem}
+
+/* ── REFERRAL ── */
+.ref-card{background:var(--card);border:1px solid var(--border);border-radius:28px;padding:24px;backdrop-filter:blur(12px)}
+.ref-link-box{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin:12px 0}
+.ref-link-text{flex:1;font-family:var(--font-m);font-size:12px;color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn-copy{padding:7px 16px;border-radius:8px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25);color:var(--blue);font-size:12px;font-weight:700;cursor:pointer;transition:.2s;font-family:var(--font-h)}
+.btn-copy:hover{background:rgba(0,212,255,.2)}
+.ref-share{display:flex;gap:10px;margin-top:12px}
+.btn-share{flex:1;padding:11px;border-radius:12px;font-size:13px;font-weight:700;font-family:var(--font-h);border:none;cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-wa{background:rgba(37,211,102,.12);color:#25D366;border:1px solid rgba(37,211,102,.25)}
+.btn-wa:hover{background:rgba(37,211,102,.22)}
+.btn-tg{background:rgba(0,136,204,.12);color:#0088CC;border:1px solid rgba(0,136,204,.25)}
+.btn-tg:hover{background:rgba(0,136,204,.22)}
+
+/* ── TRANSFER SECTION ── */
+.tx-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:24px;margin-bottom:24px;backdrop-filter:blur(12px)}
+
+/* ── ROYALTY/SALARY ── */
+.elite-section{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.elite-card{background:linear-gradient(135deg,rgba(162,155,254,.06),rgba(0,0,0,0));border:1px solid rgba(162,155,254,.15);border-radius:24px;padding:22px;text-align:center}
+.elite-icon{font-size:2rem;margin-bottom:8px}
+.elite-val{font-family:var(--font-h);font-size:1.1rem;font-weight:800;color:var(--purple);margin-bottom:4px}
+.elite-lbl{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px}
+
+/* ── FASTTRACK ── */
+.ft-card{background:linear-gradient(135deg,rgba(245,200,66,.07),rgba(0,0,0,0));border:1px solid rgba(245,200,66,.2);border-radius:28px;padding:24px}
+.ft-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ft-icon{font-size:2rem}
+.ft-title{font-family:var(--font-h);font-size:1rem;font-weight:800;color:var(--gold)}
+.ft-sub{font-size:13px;color:var(--text2)}
+.ft-prog{display:flex;align-items:center;gap:16px;margin:16px 0}
+.ft-track{flex:1;height:10px;background:rgba(255,255,255,.06);border-radius:5px;overflow:hidden}
+.ft-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:5px;transition:width .8s}
+.ft-count{font-family:var(--font-m);font-size:13px;color:var(--gold);white-space:nowrap;font-weight:700}
+.ft-timer{font-family:var(--font-m);font-size:12px;color:var(--text2);margin-bottom:14px}
+
+/* ── TOAST ── */
+#toasts{position:fixed;bottom:24px;right:24px;z-index:1000;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;min-width:280px;max-width:360px;font-size:13px;font-weight:500;pointer-events:all;animation:toastIn .4s cubic-bezier(.34,1.56,.64,1);backdrop-filter:blur(16px)}
+@keyframes toastIn{from{opacity:0;transform:translateX(100%) scale(.9)}to{opacity:1;transform:translateX(0) scale(1)}}
+.toast.success{background:rgba(0,230,118,.12);border:1px solid rgba(0,230,118,.3);color:var(--green)}
+.toast.error{background:rgba(255,71,87,.12);border:1px solid rgba(255,71,87,.3);color:var(--red)}
+.toast.info{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.25);color:var(--blue)}
+.toast.warning{background:rgba(255,159,67,.1);border:1px solid rgba(255,159,67,.3);color:var(--orange)}
+.toast-icon{font-size:1.1rem;flex-shrink:0}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:.3s}
+.modal-bg.active{opacity:1;pointer-events:all}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:32px;max-width:400px;width:100%;transform:translateY(20px);transition:.3s;text-align:center}
+.modal-bg.active .modal{transform:translateY(0)}
+.modal-icon{font-size:3rem;margin-bottom:12px}
+.modal-title{font-family:var(--font-h);font-size:1.15rem;font-weight:800;margin-bottom:8px}
+.modal-msg{font-size:14px;color:var(--text2);margin-bottom:24px;line-height:1.6}
+.spinner{width:48px;height:48px;border:3px solid rgba(0,212,255,.15);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tx-link{font-family:var(--font-m);font-size:12px;color:var(--blue);text-decoration:none;display:block;margin-bottom:20px}
+.tx-link:hover{opacity:.7}
+
+/* ── FLOATING TG ── */
+.float-tg{position:fixed;bottom:24px;left:24px;z-index:150;display:flex;align-items:center;gap:9px;padding:13px 20px;border-radius:50px;background:linear-gradient(135deg,#0088CC,#006aaa);color:#fff;font-family:var(--font-h);font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 24px rgba(0,136,204,.45);transition:all .3s;animation:floatUp 4s ease-in-out infinite}
+@keyframes floatUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.float-tg:hover{transform:scale(1.05)!important;box-shadow:0 8px 32px rgba(0,136,204,.65)}
+.float-tg-txt{}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp .5s ease both}
+
+/* ── SECTION ── */
+.dash-section{margin:0}
+.ds-title{font-family:var(--font-h);font-size:.94rem;font-weight:800;text-transform:uppercase;letter-spacing:.35px;margin-bottom:16px;display:flex;align-items:center;gap:8px;color:var(--text2)}
+.ds-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── USDT BALANCE STRIP ── */
+.balance-strip{display:flex;align-items:center;gap:10px;padding:14px 18px;background:rgba(245,200,66,.06);border:1px solid rgba(245,200,66,.15);border-radius:18px}
+.bs-icon{font-size:1.3rem}
+.bs-label{font-size:12px;color:var(--text3)}
+.bs-val{font-family:var(--font-m);font-size:1rem;font-weight:700;color:var(--gold);margin-left:auto}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .elite-section{grid-template-columns:1fr}
+  .dash-hero,.dashboard-main{grid-template-columns:1fr}
+  .dashboard-sidebar{order:2}
+}
+@media(max-width:640px){
+  header{padding:0 16px;height:60px}
+  .hdr-logo-text{display:none}
+  .net-pill{display:none}
+  .hdr-logo img{width:38px;height:38px}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .hero-title{letter-spacing:-1px}
+  .rt-rates{gap:14px}
+  .roi-ticker{grid-template-columns:1fr;gap:16px}
+  .rt-right{text-align:left}
+  .rt-amount,.rt-timer,.dsc-value,.cap-pct,.sc-val,.dh-stat-value{overflow-wrap:anywhere;word-break:break-word}
+  .dh-top{flex-direction:column}
+  .dh-stats{grid-template-columns:1fr}
+  .dashboard-panel,.dash-hero-card,.dash-side-card,.bonus-card,.action-card,.ref-card,.activation-card,.cap-card,.ft-card{padding-left:16px;padding-right:16px}
+  .dash-hero-card,.dash-side-stack,.dashboard-panel,.bonus-card,.action-card,.ref-card,.activation-card,.cap-card,.ft-card,.roi-ticker{border-radius:22px}
+  .bc-top{gap:12px}
+  .bc-copy,.bc-claim-btn{flex-basis:100%}
+  .bc-claim-btn{margin-left:0;width:100%}
+  .bc-labels{flex-direction:column;align-items:flex-start}
+  .bc-metrics{grid-template-columns:1fr}
+  .cap-header,.act-header,.ft-header{align-items:flex-start;flex-wrap:wrap}
+  .cap-meta{gap:6px;flex-direction:column;align-items:flex-start}
+  .actions-grid{grid-template-columns:1fr}
+  .elite-section{grid-template-columns:1fr}
+  .float-tg .float-tg-txt{display:none}
+  .float-tg{padding:13px;border-radius:50%}
+  #dashboard{padding:16px 14px 80px}
+}
+@media(max-width:380px){
+  .stats-strip{grid-template-columns:1fr 1fr}
+  .hpill{font-size:12px;padding:8px 13px}
+  .bonus-card::before{left:16px;right:16px;top:10px;border-radius:999px;padding:5px 10px}
+  .bonus-card{padding-top:52px}
+  .bc-live{font-size:1.55rem}
+}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+
+<!-- ══ HEADER ══ -->
+<header id="mainHeader">
+  <a class="hdr-logo" href="#">
+    <img src="logo.jpg" alt="AI Meta BNB" id="logoImg"/>
+    <span class="hdr-logo-text">AI <span>Meta</span> BNB</span>
+  </a>
+  <div class="hdr-right">
+    <div class="net-pill" id="netPill" style="display:none">
+      <span class="net-dot"></span><span>BSC Mainnet</span>
+    </div>
+    <button class="btn-connect" id="connectBtn" onclick="connectWallet()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="1"/></svg>
+      Connect Wallet
+    </button>
+    <div class="addr-badge" id="addrBadge" style="display:none" onclick="copyAddr()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span id="addrText"></span>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+<!-- ══ LANDING ══ -->
+<section id="landing">
+  <div class="hero-badge">⚡ POWERED BY BSC SMART CONTRACT</div>
+  <h1 class="hero-title">
+    Earn Smart.<br/>
+    <span class="line2">Build Network.</span><br/>
+    <span class="line3">Grow Income.</span>
+  </h1>
+  <p class="hero-desc">AI-powered DeFi ecosystem on Binance Smart Chain. Dynamic ROI, 15-level network income, and a FREE $100 bonus for every new member.</p>
+  <div class="hero-pills">
+    <div class="hpill"><span class="ic">🎁</span> $100 FREE Signup Bonus</div>
+    <div class="hpill"><span class="ic">📈</span> Up to 1.5% Daily ROI</div>
+    <div class="hpill"><span class="ic">👥</span> 15-Level Network Income</div>
+    <div class="hpill"><span class="ic">🔒</span> 100% On-Chain Smart Contract</div>
+  </div>
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="connectWallet()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline;vertical-align:middle;margin-right:6px"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="1"/></svg>
+      Connect Wallet — Get Started
+    </button>
+    <button class="btn-secondary" onclick="scrollToId('register-section')">📋 View Registration</button>
+  </div>
+</section>
+
+<!-- ══ STATS STRIP ══ -->
+<div class="stats-strip">
+  <div class="ss-item"><div class="ss-val" id="globalTVL">$0</div><div class="ss-lbl">Total Deposited</div></div>
+  <div class="ss-item"><div class="ss-val" id="globalROI">0%</div><div class="ss-lbl">Current Daily ROI</div></div>
+  <div class="ss-item"><div class="ss-val" id="globalPool">$0</div><div class="ss-lbl">Reward Pool</div></div>
+  <div class="ss-item"><div class="ss-val" id="globalMembers">—</div><div class="ss-lbl">Royalty Members</div></div>
+</div>
+
+<!-- ══ REGISTER SECTION ══ -->
+<section id="register-section">
+  <div class="section-label">Step 1 — Join Free</div>
+  <h2 class="section-title">Register With BNB Gas Only</h2>
+  <p class="section-sub">Connect your wallet, enter a referral address (optional), and register in one click. Registration only needs <strong style="color:var(--gold)">BNB for gas fee</strong>. Your <strong style="color:var(--gold)">FREE $100 mining bonus</strong> starts immediately after registration.</p>
+
+  <div class="card">
+    <div class="inp-grp">
+      <label class="inp-label">Upliner Wallet Address</label>
+      <input class="inp" id="refInput" type="text" placeholder="Auto detecting upliner wallet..."/>
+    </div>
+    <button class="btn-full btn-gold" onclick="registerUser()" id="registerBtn" disabled>
+      Register Now — BNB Gas Only
+    </button>
+    <div class="divider"></div>
+    <div class="info-row"><span class="info-key">🎁 Signup Bonus</span><span class="info-val gold">$100 FREE</span></div>
+    <div class="info-row"><span class="info-key">⛽ Registration Cost</span><span class="info-val blue">Only BNB gas fee</span></div>
+    <div class="info-row"><span class="info-key">🆔 Activate ID</span><span class="info-val blue">Min $10 USDT, active at $50 from deposit + bonus</span></div>
+    <div class="info-row"><span class="info-key">📈 Max Daily ROI</span><span class="info-val green">1.5%</span></div>
+    <div class="info-row"><span class="info-key">🎯 Max Earning Cap</span><span class="info-val gold">400% of Deposit</span></div>
+    <div class="info-row"><span class="info-key">🔗 Referral Bonus (L1)</span><span class="info-val blue">10%</span></div>
+    <div class="info-row"><span class="info-key">⚡ FastTrack Bonus</span><span class="info-val gold">100% of Deposit</span></div>
+  </div>
+</section>
+
+<!-- ══ DASHBOARD ══ -->
+<div id="dashboard">
+  <div class="dash-hero">
+    <div class="dash-hero-card">
+      <div class="dh-top">
+        <div>
+          <div class="dh-kicker">AI Meta BNB Dashboard</div>
+        </div>
+        <div class="dh-pill">BSC Smart Contract Live</div>
+      </div>
+      <div class="dh-stats">
+        <div class="dh-stat">
+          <div class="dh-stat-label">Account Status</div>
+          <div class="dh-stat-value green" id="heroStatus">Inactive</div>
+        </div>
+        <div class="dh-stat">
+          <div class="dh-stat-label">Current Deposit</div>
+          <div class="dh-stat-value gold" id="heroDeposit">$0.00</div>
+        </div>
+        <div class="dh-stat">
+          <div class="dh-stat-label">Withdrawable Now</div>
+          <div class="dh-stat-value blue" id="heroWithdraw">$0.00</div>
+        </div>
+      </div>
+    </div>
+    <div class="dash-side-stack">
+      <div class="dash-side-card">
+        <div class="dsc-label">USDT Wallet Balance</div>
+        <div class="dsc-value" id="usdtBal">$0.00</div>
+        <div class="dsc-sub">Ready balance for ID activation and deposits.</div>
+      </div>
+      <div class="dash-side-card">
+        <div class="dsc-label">Team Volume</div>
+        <div class="dsc-value" id="heroTeamVol">$0.00</div>
+        <div class="dsc-sub">Your live network volume and structure growth.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-main">
+    <div class="dashboard-primary">
+      <div class="dashboard-panel gold-panel mobile-priority">
+        <div class="bonus-card">
+          <div class="bc-top">
+            <div class="bc-icon">🎁</div>
+            <div class="bc-copy">
+              <div class="bc-title">$100 Free Mining Bonus</div>
+              <div class="bc-sub">Earn $0.50 every 24 hours — No deposit needed to claim!</div>
+            </div>
+            <button class="btn-sm btn-gold bc-claim-btn" onclick="claimBonus()">Claim $0.50</button>
+          </div>
+          <div class="bc-live" id="bonusLive">$0.00000000</div>
+          <div class="bc-live-sub">Live mining from free $100 bonus</div>
+          <div class="bc-progress">
+            <div class="bc-bar-track"><div class="bc-bar-fill" id="bonusBarFill" style="width:0%"></div></div>
+            <div class="bc-labels"><span id="bonusClaimed">$0.00 mined</span><span>$100.00 total</span></div>
+          </div>
+          <div class="bc-metrics">
+            <div class="bc-metric">
+              <div class="bc-metric-label">Earned So Far</div>
+              <div class="bc-metric-val gold" id="bonusEarned">$0.00000000</div>
+            </div>
+            <div class="bc-metric">
+              <div class="bc-metric-label">Remaining To Earn</div>
+              <div class="bc-metric-val blue" id="bonusRemaining">$100.00000000</div>
+            </div>
+            <div class="bc-metric">
+              <div class="bc-metric-label">Progress</div>
+              <div class="bc-metric-val green" id="bonusProgressPct">0.00%</div>
+            </div>
+          </div>
+          <div class="bc-countdown" id="bonusCountdown">Next claim: checking...</div>
+        </div>
+      </div>
+
+      <div class="dashboard-panel">
+        <div class="panel-title">📊 My Portfolio</div>
+        <div class="dash-grid">
+          <div class="stat-card gold-accent">
+            <div class="sc-icon">💎</div>
+            <div class="sc-val gold" id="myDeposit">$0.00</div>
+            <div class="sc-lbl">My Deposit</div>
+            <div class="sc-sub" id="myCap">Cap: $0.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon">💰</div>
+            <div class="sc-val blue" id="myWithdrawable">$0.00</div>
+            <div class="sc-lbl">Withdrawable</div>
+            <div class="sc-sub">Ready to withdraw</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon">📈</div>
+            <div class="sc-val green" id="myEarned">$0.00</div>
+            <div class="sc-lbl">Total Earned</div>
+            <div class="sc-sub" id="myRateDisp">Rate: 0%/day</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon">⚡</div>
+            <div class="sc-val" id="myPending">$0.00</div>
+            <div class="sc-lbl">Pending ROI</div>
+            <div class="sc-sub">Since last claim</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon">👥</div>
+            <div class="sc-val" id="myDirects">0</div>
+            <div class="sc-lbl">Direct Referrals</div>
+            <div class="sc-sub" id="myQual">Qualifying: 0</div>
+          </div>
+          <div class="stat-card gold-accent">
+            <div class="sc-icon">🏆</div>
+            <div class="sc-val gold" id="myRank">—</div>
+            <div class="sc-lbl">Leadership Rank</div>
+            <div class="sc-sub" id="mySalaryCyc">0/24 salary cycles</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon">📊</div>
+            <div class="sc-val blue" id="myTeamVol">$0</div>
+            <div class="sc-lbl">Team Volume</div>
+            <div class="sc-sub">Total network</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon">🛡️</div>
+            <div class="sc-val" id="myStatusVal">—</div>
+            <div class="sc-lbl">Account Status</div>
+            <div id="statusBadge" class="sc-badge badge-inactive">INACTIVE</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="roi-ticker">
+        <div class="rt-left">
+          <div class="rt-live-label"><span class="rt-live-dot"></span>LIVE EARNINGS TRACKER</div>
+          <div class="rt-amount" id="liveROI">$0.00000000</div>
+          <div class="rt-rates">
+            <div class="rt-rate"><div class="rt-rate-val" id="rPerSec">$0.000000</div><div class="rt-rate-lbl">per sec</div></div>
+            <div class="rt-rate"><div class="rt-rate-val" id="rPerMin">$0.0000</div><div class="rt-rate-lbl">per min</div></div>
+            <div class="rt-rate"><div class="rt-rate-val" id="rPerHr">$0.000</div><div class="rt-rate-lbl">per hour</div></div>
+            <div class="rt-rate"><div class="rt-rate-val" id="rPerDay">$0.00</div><div class="rt-rate-lbl">per day</div></div>
+          </div>
+        </div>
+        <div class="rt-right">
+          <div class="rt-timer-label">Next ROI Claim In</div>
+          <div class="rt-timer" id="roiTimer">24:00:00</div>
+          <div class="rt-claim-val">Claimable: <span id="roiClaimable" style="color:var(--green);font-weight:700">$0.00</span></div>
+          <button class="btn-sm btn-gold" style="margin-top:12px;width:100%" onclick="claimROI()" id="claimROIBtn">Claim ROI</button>
+        </div>
+      </div>
+
+      <div class="dashboard-panel">
+        <div class="panel-title">⚙️ Wallet Actions</div>
+        <div class="actions-grid">
+          <div class="action-card">
+            <div class="ac-title"><span class="ic">💵</span> Activate ID With USDT</div>
+            <div class="inp-grp">
+              <label class="inp-label">Amount (Min $10, active at $50 with bonus)</label>
+              <div class="inp-row">
+                <div class="inp-grp" style="margin:0;flex:1"><input class="inp" id="depositAmt" type="number" min="10" placeholder="100" oninput="calcDeposit()"/></div>
+                <div class="inp-suffix">USDT</div>
+              </div>
+            </div>
+            <div id="depositBreakdown" style="margin-bottom:14px;display:none">
+              <div class="info-row" style="padding:6px 0"><span class="info-key">Present real USDT</span><span class="info-val blue" id="brkRealNow">$0.00</span></div>
+              <div class="info-row" style="padding:6px 0"><span class="info-key">Bonus mined now</span><span class="info-val gold" id="brkBonusNow">$0.00</span></div>
+              <div class="info-row" style="padding:6px 0"><span class="info-key">Bonus used after this deposit</span><span class="info-val gold" id="brkBonusUse">$0.00</span></div>
+              <div class="info-row" style="padding:6px 0"><span class="info-key">Combined after this deposit</span><span class="info-val green" id="brkCombined">$0.00</span></div>
+              <div class="info-row" style="padding:6px 0"><span class="info-key">Real USDT still needed</span><span class="info-val green" id="brkNeed">$0.00</span></div>
+              <div class="info-row" style="padding:6px 0"><span class="info-key">Activation status after deposit</span><span class="info-val" id="brkActiveStatus">Not active</span></div>
+            </div>
+            <button class="btn-full btn-gold" onclick="deposit()" style="margin-top:4px">Activate ID Now</button>
+            <button class="btn-full btn-blue" onclick="openActivationPopup(parseFloat(document.getElementById('depositAmt')?.value||0))" style="margin-top:10px">Show Activate ID Popup</button>
+          </div>
+
+          <div class="action-card">
+            <div class="ac-title"><span class="ic">💸</span> Withdraw Earnings</div>
+            <div style="margin-bottom:16px">
+              <div class="info-row"><span class="info-key">Available</span><span class="info-val green" id="withdrawBal">$0.00</span></div>
+              <div class="info-row"><span class="info-key">Fee</span><span class="info-val">15% system fee</span></div>
+              <div class="info-row"><span class="info-key">Min amount</span><span class="info-val">$10 USDT</span></div>
+              <div class="info-row"><span class="info-key">Active ID target</span><span class="info-val gold">$50 from deposit + mined bonus</span></div>
+            </div>
+            <button class="btn-full btn-blue" onclick="withdraw()">Withdraw Balance</button>
+            <div style="height:14px"></div>
+            <button class="btn-full btn-red" onclick="withdrawPrincipal()" style="font-size:12px">Withdraw Principal (15% penalty, 7-day window)</button>
+          </div>
+
+          <div class="action-card">
+            <div class="ac-title"><span class="ic">✈️</span> Internal Transfer</div>
+            <div class="inp-grp">
+              <label class="inp-label">Recipient Address</label>
+              <input class="inp" id="txTo" type="text" placeholder="0x..."/>
+            </div>
+            <div class="inp-grp">
+              <label class="inp-label">Amount (USDT)</label>
+              <input class="inp" id="txAmt" type="number" placeholder="10"/>
+            </div>
+            <button class="btn-full btn-blue" onclick="transferToUser()">Send Transfer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-sidebar">
+      <div class="dashboard-panel">
+        <div class="activation-card">
+          <div class="act-header">
+            <div class="act-status-dot inactive" id="actDot"></div>
+          <div class="act-title">Activate ID With USDT</div>
+            <div style="margin-left:auto;font-family:var(--font-m);font-size:13px;color:var(--text2)" id="actPctText">0%</div>
+          </div>
+          <div style="font-size:13px;color:var(--text3);margin-bottom:10px" id="actStatusText">Registration is already done with BNB gas only. Deposit at least $10 USDT. Your ID becomes active when deposit + mined bonus reaches $50.</div>
+          <div class="act-track">
+            <div class="act-fill orange" id="actFill" style="width:0%"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);font-family:var(--font-m);margin-top:4px">
+            <span id="actCurrent">$0.00 combined progress</span><span id="actTarget">$50.00 activate target</span>
+          </div>
+          <div class="act-breakdown">
+            <div class="act-line"><span class="act-line-label">Present real USDT deposit</span><span class="act-line-val blue" id="actRealDeposit">$0.00</span></div>
+            <div class="act-line"><span class="act-line-label">Free bonus mined in account</span><span class="act-line-val gold" id="actBonusMined">$0.00</span></div>
+            <div class="act-line"><span class="act-line-label">Bonus used for activation</span><span class="act-line-val gold" id="actBonusUsed">$0.00</span></div>
+            <div class="act-line"><span class="act-line-label">Real USDT still needed</span><span class="act-line-val green" id="actUsdtNeed">$0.00</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-panel">
+        <div class="cap-card">
+          <div class="cap-header">
+            <div class="cap-title">📊 Earning Cap Progress (4× Deposit)</div>
+            <div class="cap-pct" id="capPct">0%</div>
+          </div>
+          <div class="cap-track"><div class="cap-fill" id="capFill" style="width:0%"></div></div>
+          <div class="cap-meta">
+            <span id="capEarned">Earned: $0.00</span>
+            <span id="capRem">Remaining: $0.00</span>
+            <span id="capMax">Cap: $0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-panel gold-panel">
+        <div class="ft-card">
+          <div class="ft-header">
+            <div class="ft-icon">⚡</div>
+            <div>
+              <div class="ft-title">FastTrack Bonus — 100% of Deposit</div>
+              <div class="ft-sub">Refer 10 qualified members within 7 days of joining → earn back 100% of your deposit instantly!</div>
+            </div>
+          </div>
+          <div class="ft-prog">
+            <div class="ft-track"><div class="ft-fill" id="ftFill" style="width:0%"></div></div>
+            <div class="ft-count" id="ftCount">0 / 10</div>
+          </div>
+          <div class="ft-timer" id="ftTimer">FastTrack window: checking...</div>
+          <button class="btn-sm btn-gold" onclick="claimFasttrack()" id="ftBtn" disabled>Claim FastTrack Bonus</button>
+        </div>
+      </div>
+
+      <div class="dashboard-panel">
+        <div class="ref-card">
+          <div class="ds-title">🔗 Referral System</div>
+          <div style="font-size:13px;color:var(--text2);margin-bottom:8px">Share your link and earn 10% on Level 1, 5% on Level 2 &amp; 3 from every deposit.</div>
+          <div class="ref-link-box">
+            <div class="ref-link-text" id="refLinkText">Connect wallet to get your link</div>
+            <button class="btn-copy" onclick="copyRefLink()">Copy</button>
+          </div>
+          <div class="ref-share">
+            <button class="btn-share btn-wa" onclick="shareWA()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              WhatsApp
+            </button>
+            <button class="btn-share btn-tg" onclick="shareTG()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+              Telegram
+            </button>
+          </div>
+          <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center">
+              <div style="font-family:var(--font-h);font-size:1.4rem;font-weight:800;color:var(--blue)" id="refDirCount">0</div>
+              <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-top:2px">Direct Referrals</div>
+            </div>
+            <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center">
+              <div style="font-family:var(--font-h);font-size:1.4rem;font-weight:800;color:var(--green)" id="refQualCount">0</div>
+              <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-top:2px">Qualifying Directs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="eliteSection" style="display:none" class="dashboard-panel">
+        <div class="ds-title" style="margin-bottom:16px">👑 Elite Rewards</div>
+        <div class="elite-section">
+          <div class="elite-card">
+            <div class="elite-icon">💎</div>
+            <div class="elite-val" id="royaltyBal">$0.00</div>
+            <div class="elite-lbl">Royalty Balance</div>
+            <button class="btn-sm btn-gold" style="width:100%" onclick="claimRoyalty()">Claim Royalty</button>
+          </div>
+          <div class="elite-card">
+            <div class="elite-icon">🏅</div>
+            <div class="elite-val" id="salaryInfo">Rank-based</div>
+            <div class="elite-lbl">Monthly Salary</div>
+            <button class="btn-sm btn-gold" style="width:100%" onclick="claimSalary()">Claim Salary</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /dashboard -->
+
+</div><!-- /page -->
+
+<!-- MODALS -->
+<div class="modal-bg" id="loadingModal">
+  <div class="modal">
+    <div class="spinner"></div>
+    <div class="modal-title" id="loadingTitle">Processing</div>
+    <div class="modal-msg" id="loadingMsg">Please confirm in your wallet...</div>
+  </div>
+</div>
+
+<div class="modal-bg" id="successModal" onclick="closeModal('successModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-icon">✅</div>
+    <div class="modal-title" id="successTitle">Transaction Successful</div>
+    <div class="modal-msg" id="successMsg"></div>
+    <a class="tx-link" id="successTxLink" href="#" target="_blank">View on BscScan ↗</a>
+    <button class="btn-full btn-gold" onclick="closeModal('successModal')">Close</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="errorModal" onclick="closeModal('errorModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-icon">❌</div>
+    <div class="modal-title">Transaction Failed</div>
+    <div class="modal-msg" id="errorMsg"></div>
+    <button class="btn-full btn-red" style="background:rgba(255,71,87,.15);border:1px solid rgba(255,71,87,.3);color:var(--red)" onclick="closeModal('errorModal')">Close</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="activationInfoModal" onclick="closeModal('activationInfoModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-icon">💡</div>
+    <div class="modal-title" id="activationInfoTitle">Activation Info</div>
+    <div class="modal-msg" id="activationInfoMsg"></div>
+    <button class="btn-full btn-gold" onclick="closeModal('activationInfoModal')">Understood</button>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div id="toasts"></div>
+
+<!-- FLOATING TELEGRAM -->
+<a href="https://t.me/aimetabnb" target="_blank" class="float-tg">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+  <span class="float-tg-txt">Join Telegram</span>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+<script>
+/* ═══════════════════════════════════════
+   AI META BNB — COMPLETE WEB3 APP
+   ═══════════════════════════════════════ */
+
+const CONTRACT   = '0x727F45052bc27F7DBB5E8511BC5D7710e54b7E1a';
+const USDT_ADDR  = '0x55d398326f99059fF775485246999027B3197955';
+const BSC_RPC    = 'https://bsc-dataseed.binance.org/';
+const BSCSCAN    = 'https://bscscan.com';
+const CHAIN_ID   = 56;
+const ROOT_DEPOSIT_USD = 20000;
+const VIRTUAL_CAP_USD = 100;
+const VIRTUAL_DAILY_PCT = 0.5;
+const MIN_ACTIVATION_USD = 10;
+const ACTIVATION_THRESHOLD_USD = 50;
+const RANKS      = ['—','Initiate','Quantum Builder','AI Specialist','Neural Leader','DeFi Commander','HyperGrid Architect','Quantum Director','Intel Executive','Singularity','Visionary','Sovereign'];
+const RANK_SALARY= [0,100,200,400,800,1500,3000,5000,10000,25000,50000,100000];
+
+const ABI=[{"inputs":[{"internalType":"address","name":"_usdt","type":"address"},{"internalType":"address","name":"_rootWallet","type":"address"},{"internalType":"address","name":"_adminWallet","type":"address"}],"stateMutability":"nonpayable","type":"constructor"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"u","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"BonusClaimed","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"u","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"Deposited","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"ExternalRevenue","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"u","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"FasttrackAwarded","type":"event"},{"anonymous":false,"inputs":[],"name":"ManualROIReverted","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"bp","type":"uint256"}],"name":"ManualROISet","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"bool","name":"state","type":"bool"}],"name":"Paused","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"u","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"PrincipalWithdrawn","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"u","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"ROIClaimed","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"u","type":"address"},{"indexed":false,"internalType":"uint8","name":"rank","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"oneTime","type":"uint256"}],"name":"RankUp","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"u","type":"address"},{"indexed":true,"internalType":"address","name":"ref","type":"address"}],"name":"Registered","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"u","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"RoyaltyClaimed","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"total","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"members","type":"uint256"}],"name":"RoyaltyDistributed","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"u","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"SalaryClaimed","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"from","type":"address"},{"indexed":true,"internalType":"address","name":"to","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"TransferInternal","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"u","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"Withdrawn","type":"event"},{"inputs":[],"name":"ACTIVATION_THRESHOLD","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"ADMIN_FEE_PCT","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"EARN_CAP_MULT","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"FASTTRACK_DAYS","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MANUAL_ROI_COOLDOWN","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MANUAL_ROI_TTL","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MAX_CHILDREN","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MAX_DEPOSIT_PER_USER","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MIN_DEPOSIT","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MIN_WITHDRAW","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"PRINCIPAL_PENALTY","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"PRINCIPAL_WINDOW","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"ROI_MAX_BP","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"ROOT_DEPOSIT","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"ROYALTY_BATCH_SIZE","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"ROYALTY_PCT","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"SALARY_CYCLES","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"SALARY_PERIOD","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"VIRTUAL_CAP","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"VIRTUAL_DAILY_BP","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"WITHDRAW_FEE_PCT","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"adminWallet","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"},{"internalType":"uint256","name":"","type":"uint256"}],"name":"children","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"claimDailyBonus","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"claimFasttrack","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"claimROI","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"claimRoyalty","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"claimSalary","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"contractBalance","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"currentROI_BP","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"_amount","type":"uint256"}],"name":"deposit","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"distributeRoyalty","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"_user","type":"address"}],"name":"earningCap","outputs":[{"internalType":"uint256","name":"cap","type":"uint256"},{"internalType":"uint256","name":"earned","type":"uint256"},{"internalType":"uint256","name":"rem","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"_user","type":"address"}],"name":"getBonusInfo","outputs":[{"internalType":"uint256","name":"totalBonus","type":"uint256"},{"internalType":"uint256","name":"claimed","type":"uint256"},{"internalType":"uint256","name":"remaining","type":"uint256"},{"internalType":"uint256","name":"nextClaimTime","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"getRoyaltyListLength","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"_user","type":"address"}],"name":"getUserInfo","outputs":[{"internalType":"address","name":"referrer","type":"address"},{"internalType":"uint256","name":"initialDeposit","type":"uint256"},{"internalType":"uint256","name":"totalDeposit","type":"uint256"},{"internalType":"uint256","name":"totalEarned","type":"uint256"},{"internalType":"uint256","name":"withdrawable","type":"uint256"},{"internalType":"uint256","name":"teamVolume","type":"uint256"},{"internalType":"uint8","name":"rank","type":"uint8"},{"internalType":"uint256","name":"directCount","type":"uint256"},{"internalType":"uint256","name":"qualifyingDirects","type":"uint256"},{"internalType":"bool","name":"active","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"growthBP","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"growthDirReq","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"_amount","type":"uint256"}],"name":"injectRevenue","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"isManualROIActive","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"manualROI_Active","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"manualROI_BP","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"manualROI_SetAt","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"owner","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"paused","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"_user","type":"address"}],"name":"pendingROI","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"poolHealth","outputs":[{"internalType":"uint256","name":"pool","type":"uint256"},{"internalType":"uint256","name":"deposits","type":"uint256"},{"internalType":"uint256","name":"ratio","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"rankOneTime","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"rankSalary","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"rankThreshold","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"refBP","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"_ref","type":"address"}],"name":"register","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"renounceOwnership","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"revokeManualROI","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"rewardPool","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"rootWallet","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"}],"name":"royaltyBalance","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"royaltyBatchIndex","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"royaltyList","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"royaltyPerUser","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"royaltyPool","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"_bp","type":"uint256"}],"name":"setManualROI","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bool","name":"_p","type":"bool"}],"name":"setPaused","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"totalDeposits","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"totalExternalRevenue","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"totalRoyaltyUsers","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"_to","type":"address"},{"internalType":"uint256","name":"_amount","type":"uint256"}],"name":"transferToUser","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"_user","type":"address"}],"name":"updateRank","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"usdt","outputs":[{"internalType":"contract IERC20","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"}],"name":"users","outputs":[{"internalType":"address","name":"referrer","type":"address"},{"internalType":"uint256","name":"initialDeposit","type":"uint256"},{"internalType":"uint256","name":"totalDeposit","type":"uint256"},{"internalType":"uint256","name":"totalEarned","type":"uint256"},{"internalType":"uint256","name":"withdrawable","type":"uint256"},{"internalType":"uint256","name":"virtualBonus","type":"uint256"},{"internalType":"uint256","name":"lastROIClaim","type":"uint256"},{"internalType":"uint256","name":"lastBonusClaim","type":"uint256"},{"internalType":"uint256","name":"registerTime","type":"uint256"},{"internalType":"uint256","name":"directCount","type":"uint256"},{"internalType":"uint256","name":"qualifyingDirects","type":"uint256"},{"internalType":"uint256","name":"teamVolume","type":"uint256"},{"internalType":"uint8","name":"rank","type":"uint8"},{"internalType":"bool","name":"fasttrackClaimed","type":"bool"},{"internalType":"bool","name":"inRoyalty","type":"bool"},{"internalType":"uint256","name":"salaryCycles","type":"uint256"},{"internalType":"uint256","name":"lastSalaryClaim","type":"uint256"},{"internalType":"uint256","name":"totalBonusClaimed","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"withdraw","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"withdrawPrincipal","outputs":[],"stateMutability":"nonpayable","type":"function"}];
+
+const USDT_ABI=[{"inputs":[{"internalType":"address","name":"spender","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"approve","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"owner","type":"address"},{"internalType":"address","name":"spender","type":"address"}],"name":"allowance","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"account","type":"address"}],"name":"balanceOf","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"}];
+
+/* ── STATE ── */
+let provider,signer,contract,usdt,walletAddr;
+let roiTickerID=null,bonusTickerID=null,roiTimerID=null,ftTimerID=null,dataID=null;
+let _depositUSD=0,_roiPctDay=0,_lastROIClaimMs=0,_lastBonusClaimMs=0,_bonusClaimedUSD=0;
+let _bonusMinedUSD=0;
+let adminWalletAddr='';
+let activationInfoShownFor='';
+const pad=n=>String(Math.floor(n)).padStart(2,'0');
+const fe=v=>parseFloat(ethers.utils.formatEther(v.toString()));
+const toWei=v=>ethers.utils.parseEther(String(v));
+const $=id=>document.getElementById(id);
+const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+const short=a=>a?`${a.slice(0,6)}...${a.slice(-4)}`:'—';
+const usd=(n,d=2)=>'$'+parseFloat(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const isRegisteredUser=userData=>parseInt(userData?.registerTime||0)>0;
+function setReferralInput(addr,label){
+  const input=$('refInput');
+  if(!input)return;
+  input.value=addr||'';
+  input.placeholder=label||'0x...';
+}
+async function loadDefaultReferral(){
+  try{
+    const rc=new ethers.Contract(CONTRACT,ABI,new ethers.providers.JsonRpcProvider(BSC_RPC));
+    adminWalletAddr=await rc.adminWallet();
+    const urlRef=new URLSearchParams(location.search).get('ref');
+    if(urlRef&&ethers.utils.isAddress(urlRef)){
+      setReferralInput(urlRef,'Referral auto detected');
+    }else if(adminWalletAddr&&ethers.utils.isAddress(adminWalletAddr)){
+      setReferralInput(adminWalletAddr,'Direct join under admin');
+    }
+  }catch(e){console.warn('Referral setup:',e.message);}
+}
+function showRegisteredView(registered){
+  const landing=$('landing'),dashboard=$('dashboard'),registerSection=$('register-section'),stats=document.querySelector('.stats-strip');
+  if(landing)landing.style.display='none';
+  if(stats)stats.style.display='none';
+  if(dashboard)dashboard.style.display=registered?'block':'none';
+  if(registerSection)registerSection.style.display=registered?'none':'block';
+}
+function showActivationInfo(totalDepUSD,bonusMinedUSD,bonusPct){
+  const combinedProgress=totalDepUSD+bonusMinedUSD;
+  const remainingToActive=Math.max(ACTIVATION_THRESHOLD_USD-combinedProgress,0);
+  const bonusUsedForActivation=Math.min(bonusMinedUSD,Math.max(ACTIVATION_THRESHOLD_USD-totalDepUSD,0));
+  const realUsdtNeeded=Math.max(MIN_ACTIVATION_USD-totalDepUSD,ACTIVATION_THRESHOLD_USD-combinedProgress,0);
+  const bonusNeededPct=Math.min((Math.max(ACTIVATION_THRESHOLD_USD-totalDepUSD,0)/VIRTUAL_CAP_USD)*100,100);
+  set('activationInfoTitle','Activate Your ID');
+  set(
+    'activationInfoMsg',
+    `Minimum deposit is ${usd(MIN_ACTIVATION_USD)} in real USDT. Your ID becomes active when deposit + mined bonus reaches ${usd(ACTIVATION_THRESHOLD_USD)}. `+
+    `Current real USDT deposit: ${usd(totalDepUSD)}. Current mined bonus: ${usd(bonusMinedUSD)}. Bonus counted toward activation: ${usd(bonusUsedForActivation)}. Combined progress: ${usd(combinedProgress)}. `+
+    `Exact real USDT still needed to activate right now: ${usd(realUsdtNeeded)}. Remaining total progress to active: ${usd(remainingToActive)}. `+
+    `At your current deposit, activation may use up to ${bonusNeededPct.toFixed(2)}% of the $100 bonus.`
+  );
+  $('activationInfoModal')?.classList.add('active');
+}
+function openActivationPopup(extraDeposit=0){
+  const totalDepUSD=Math.max(_depositUSD,0)+(parseFloat(extraDeposit)||0);
+  const bonusMinedUSD=Math.max(_bonusMinedUSD,0);
+  const bonusPct=Math.min((bonusMinedUSD/VIRTUAL_CAP_USD)*100,100);
+  showActivationInfo(totalDepUSD,bonusMinedUSD,bonusPct);
+}
+function calcDynamicRoiBp(balanceUsd,depositsUsd){
+  if(balanceUsd<=0||depositsUsd<=0)return 0;
+  const ratio=(balanceUsd*1000)/depositsUsd;
+  if(ratio>=500)return 15;
+  if(ratio>=300)return 12+((ratio-300)*3)/200;
+  if(ratio>=150)return 8+((ratio-150)*4)/150;
+  if(ratio>=75)return 4+((ratio-75)*4)/75;
+  if(ratio>=30)return 1+((ratio-30)*3)/45;
+  if(ratio>=10)return (ratio-10)/20;
+  return 0;
+}
+
+/* ── BACKGROUND CANVAS ── */
+(()=>{
+  const c=$('bgCanvas');if(!c)return;
+  const ctx=c.getContext('2d');let pts=[];
+  const resize=()=>{c.width=window.innerWidth;c.height=window.innerHeight};
+  window.addEventListener('resize',resize);resize();
+  for(let i=0;i<55;i++)pts.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,r:Math.random()*.8+.25,a:Math.random()*.35+.06});
+  (function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=c.width;if(p.x>c.width)p.x=0;if(p.y<0)p.y=c.height;if(p.y>c.height)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(0,212,255,${p.a})`;ctx.fill();});
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<85){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(0,212,255,${.035*(1-d/85)})`;ctx.lineWidth=.5;ctx.stroke();}}
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* ── WALLET ── */
+async function connectWallet(){
+  if(!window.ethereum){toast('Install MetaMask or use Trust Wallet DApp browser','error');return;}
+  try{
+    await window.ethereum.request({method:'eth_requestAccounts'});
+    provider=new ethers.providers.Web3Provider(window.ethereum);
+    const net=await provider.getNetwork();
+    if(net.chainId!==CHAIN_ID){
+      try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x38'}]});}
+      catch{await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:'0x38',chainName:'BNB Smart Chain',nativeCurrency:{name:'BNB',symbol:'BNB',decimals:18},rpcUrls:[BSC_RPC],blockExplorerUrls:[BSCSCAN]}]});}
+      provider=new ethers.providers.Web3Provider(window.ethereum);
+    }
+    signer=provider.getSigner();
+    walletAddr=await signer.getAddress();
+    contract=new ethers.Contract(CONTRACT,ABI,signer);
+    usdt=new ethers.Contract(USDT_ADDR,USDT_ABI,signer);
+
+    // Update header
+    $('connectBtn').style.display='none';
+    $('addrBadge').style.display='flex';
+    $('netPill').style.display='flex';
+    $('addrText').textContent=short(walletAddr);
+
+    // Check URL ref param or fall back to admin wallet as default upliner
+    await loadDefaultReferral();
+
+    // Enable register button for new wallets
+    $('registerBtn').disabled=false;
+
+    toast(`Connected: ${short(walletAddr)}`,'info');
+
+    // Detect registered / unregistered wallet and show the correct screen
+    await loadAll();
+
+    // Auto refresh every 15s
+    dataID=setInterval(loadAll,15000);
+
+    window.ethereum.on('accountsChanged',()=>location.reload());
+    window.ethereum.on('chainChanged',()=>location.reload());
+  }catch(e){toast(parseErr(e),'error');}
+}
+
+/* ── LOAD ALL ── */
+async function loadAll(){
+  let registered=false;
+  try{
+    await loadGlobal();
+    if(walletAddr)registered=await loadUser();
+  }catch(e){console.error(e);}
+  if(walletAddr)showRegisteredView(registered);
+  return registered;
+}
+
+async function loadGlobal(){
+  try{
+    const rc=new ethers.Contract(CONTRACT,ABI,new ethers.providers.JsonRpcProvider(BSC_RPC));
+    const[td,rp,roiBP,rUsers]=await Promise.all([rc.totalDeposits(),rc.rewardPool(),rc.currentROI_BP(),rc.totalRoyaltyUsers()]);
+    const roi=(parseInt(roiBP)/10).toFixed(1);
+    set('globalTVL',usd(fe(td),0));
+    set('globalROI',roi+'%');
+    set('globalPool',usd(fe(rp),0));
+    set('globalMembers',rUsers.toString());
+    ['tkROI'].forEach(id=>set(id,roi+'%'));
+  }catch(e){console.warn('Global:',e.message);}
+}
+
+async function loadUser(){
+  if(!walletAddr)return;
+  try{
+    const rc=new ethers.Contract(CONTRACT,ABI,new ethers.providers.JsonRpcProvider(BSC_RPC));
+    const usdtR=new ethers.Contract(USDT_ADDR,USDT_ABI,new ethers.providers.JsonRpcProvider(BSC_RPC));
+    const[info,capInfo,bonusInfo,pendROI,userData,roiBP,usdtBal,royBal,rootAddr,totalDeposits,contractBal]=await Promise.all([
+      rc.getUserInfo(walletAddr),rc.earningCap(walletAddr),rc.getBonusInfo(walletAddr),
+      rc.pendingROI(walletAddr),rc.users(walletAddr),rc.currentROI_BP(),
+      usdtR.balanceOf(walletAddr),rc.royaltyBalance(walletAddr),rc.rootWallet(),
+      rc.totalDeposits(),rc.contractBalance()
+    ]);
+
+    const registered=isRegisteredUser(userData);
+    if(!registered){
+      $('registerBtn').disabled=false;
+      return false;
+    }
+
+    const initialDepUSD=fe(info.initialDeposit),totalDepUSD=fe(info.totalDeposit),virtualBonusUSD=fe(userData.virtualBonus);
+    const isRoot=(walletAddr||'').toLowerCase()===(rootAddr||'').toLowerCase();
+    const chainDepositsUSD=fe(totalDeposits),contractBalUSD=fe(contractBal);
+    const roiBaseUSD=Math.max(initialDepUSD,totalDepUSD,isRoot?ROOT_DEPOSIT_USD:0);
+    const fallbackDepositsUSD=chainDepositsUSD>0?chainDepositsUSD:(isRoot?roiBaseUSD:0);
+    const fallbackRoiPct=calcDynamicRoiBp(contractBalUSD,fallbackDepositsUSD)/10;
+    const roiPct=Math.max(parseFloat(roiBP)/10,fallbackRoiPct);
+    const derivedPendingUSD=roiBaseUSD>0&&roiPct>0&&userData.lastROIClaim?Math.max(0,((Date.now()-(parseInt(userData.lastROIClaim)*1000))/86400000)*(roiBaseUSD*roiPct/100)):0;
+    const depUSD=Math.max(roiBaseUSD,totalDepUSD),withdrawUSD=fe(info.withdrawable),earnedUSD=fe(info.totalEarned),pendUSD=Math.max(fe(pendROI),derivedPendingUSD);
+    const capUSD=fe(capInfo.cap),capEarned=fe(capInfo.earned),capRem=fe(capInfo.rem);
+    const bonusClaimed=fe(bonusInfo.claimed),bonusNext=parseInt(bonusInfo.nextClaimTime)*1000;
+    const lastROIMs=parseInt(userData.lastROIClaim)*1000,lastBonusMs=parseInt(userData.lastBonusClaim)*1000;
+    const regTimeMs=parseInt(userData.registerTime)*1000;
+    const rankN=parseInt(info.rank),quals=parseInt(info.qualifyingDirects);
+    const isActive=info.active;
+    const ftClaimed=userData.fasttrackClaimed;
+
+    // Store for tickers
+    _depositUSD=totalDepUSD;_roiPctDay=roiPct;_lastROIClaimMs=lastROIMs;_lastBonusClaimMs=lastBonusMs;_bonusClaimedUSD=bonusClaimed;_bonusMinedUSD=virtualBonusUSD;
+
+    // USDT balance
+    set('usdtBal',usd(fe(usdtBal)));
+
+    // Stats
+    set('myDeposit',usd(depUSD));set('myCap','Cap: '+usd(capUSD));
+    set('myWithdrawable',usd(withdrawUSD));set('withdrawBal',usd(withdrawUSD));
+    set('myEarned',usd(earnedUSD));set('myRateDisp','Rate: '+roiPct.toFixed(2)+'%/day');
+    set('myPending',usd(pendUSD));
+    set('myDirects',info.directCount.toString());set('myQual','Qualifying: '+quals);
+    set('myRank',RANKS[rankN]||'—');set('mySalaryCyc',userData.salaryCycles+'/24 salary cycles');
+    set('myTeamVol',usd(fe(info.teamVolume),0));
+    set('myStatusVal',isActive?'Active':'Inactive');
+    set('heroDeposit',usd(depUSD));
+    set('heroWithdraw',usd(withdrawUSD));
+    set('heroStatus',isActive?'Active':'Inactive');
+    set('heroTeamVol',usd(fe(info.teamVolume),0));
+    set('refDirCount',info.directCount.toString());set('refQualCount',quals.toString());
+
+    // Status badge
+    const sb=$('statusBadge');
+    if(sb){sb.textContent=isActive?'ACTIVE':'INACTIVE';sb.className='sc-badge '+(isActive?'badge-active':'badge-inactive');}
+    const ad=$('actDot');if(ad){ad.className='act-status-dot '+(isActive?'active':'inactive');}
+
+    // Activation progress
+    const actTargetUSD=ACTIVATION_THRESHOLD_USD;
+    const actVal=totalDepUSD+virtualBonusUSD;
+    const actBonusUsedUSD=Math.min(virtualBonusUSD,Math.max(ACTIVATION_THRESHOLD_USD-totalDepUSD,0));
+    const actUsdtNeedUSD=Math.max(MIN_ACTIVATION_USD-totalDepUSD,ACTIVATION_THRESHOLD_USD-actVal,0);
+    const actPct=Math.min((actVal/actTargetUSD)*100,100);
+    const af=$('actFill');if(af){af.style.width=actPct+'%';af.className='act-fill '+(isActive?'green':'orange');}
+    set('actPctText',actPct.toFixed(0)+'%');
+    set('actCurrent',usd(actVal)+' deposit + bonus');
+    set('actTarget',usd(actTargetUSD)+' activate target');
+    set('actStatusText',isActive?'Your ID is active. You can now access the full USDT earning flow.':`Registration is completed. Deposit starts from ${usd(MIN_ACTIVATION_USD)} in USDT, and your ID becomes active when deposit + mined bonus reaches ${usd(ACTIVATION_THRESHOLD_USD)}. Real USDT needed right now: ${usd(actUsdtNeedUSD)}.`);
+    set('actRealDeposit',usd(totalDepUSD));
+    set('actBonusMined',usd(virtualBonusUSD));
+    set('actBonusUsed',usd(actBonusUsedUSD));
+    set('actUsdtNeed',usd(actUsdtNeedUSD));
+
+    // Cap progress
+    const capPct=capUSD>0?Math.min((capEarned/capUSD)*100,100):0;
+    const cf=$('capFill');if(cf)cf.style.width=capPct+'%';
+    set('capPct',capPct.toFixed(1)+'%');
+    set('capEarned','Earned: '+usd(capEarned));set('capRem','Remaining: '+usd(capRem));set('capMax','Cap: '+usd(capUSD));
+
+    // Bonus bar
+    const bonusRemainingUSD=Math.max(VIRTUAL_CAP_USD-virtualBonusUSD,0);
+    const bpct=Math.min((virtualBonusUSD/VIRTUAL_CAP_USD)*100,100);
+    const bf=$('bonusBarFill');if(bf)bf.style.width=bpct+'%';
+    set('bonusClaimed',usd(virtualBonusUSD)+' mined');
+    set('bonusEarned','$'+virtualBonusUSD.toFixed(8));
+    set('bonusRemaining','$'+bonusRemainingUSD.toFixed(8));
+    set('bonusProgressPct',bpct.toFixed(2)+'%');
+    calcDeposit();
+    if(!isActive&&activationInfoShownFor!==walletAddr){
+      activationInfoShownFor=walletAddr;
+      setTimeout(()=>openActivationPopup(),350);
+    }
+
+    // SVG ring
+    const ring=$('depositRing');if(ring){const d=150.8;ring.style.strokeDashoffset=d-(d*capPct/100);set('depositPct',capPct.toFixed(0)+'%');}
+
+    // Royalty
+    if(rankN>0){
+      const es=$('eliteSection');if(es)es.style.display='block';
+      set('royaltyBal',usd(fe(royBal)));
+      set('salaryInfo','$'+RANK_SALARY[rankN].toLocaleString()+'/mo');
+    }
+
+    // Referral link
+    const rl=`${location.origin}${location.pathname}?ref=${walletAddr}`;
+    set('refLinkText',rl);
+
+    // FastTrack
+    const ftEnd=regTimeMs+7*86400000;
+    const ftPct=Math.min((quals/10)*100,100);
+    const ftf=$('ftFill');if(ftf)ftf.style.width=ftPct+'%';
+    set('ftCount',quals+' / 10');
+    const ftBtn=$('ftBtn');
+    if(!ftClaimed&&quals>=10&&Date.now()<=ftEnd){if(ftBtn){ftBtn.disabled=false;}}
+    if(ftTimerID)clearInterval(ftTimerID);
+    ftTimerID=setInterval(()=>{
+      const r=ftEnd-Date.now();
+      if(r<=0){set('ftTimer','FastTrack window closed');clearInterval(ftTimerID);return;}
+      const h=Math.floor(r/3600000),m=Math.floor((r%3600000)/60000),s=Math.floor((r%60000)/1000);
+      set('ftTimer',`FastTrack window: ${pad(h)}:${pad(m)}:${pad(s)} remaining`);
+    },1000);
+
+    // Principal window
+    const pwEnd=regTimeMs+7*86400000;
+    if(Date.now()>pwEnd)$('registerBtn').textContent='Window Closed';
+
+    // Start tickers
+    startROITicker(depUSD,roiPct,pendUSD,lastROIMs);
+    startBonusTicker(virtualBonusUSD,lastBonusMs,bonusNext);
+
+    return true;
+  }catch(e){console.error('loadUser:',e);return false;}
+}
+
+/* ── ROI TICKER ── */
+function startROITicker(dep,pct,pending,lastClaimMs){
+  if(roiTickerID)clearInterval(roiTickerID);if(roiTimerID)clearInterval(roiTimerID);
+  const safeLastClaimMs=lastClaimMs>0?lastClaimMs:Date.now();
+  if(dep<=0&&pending<=0){
+    set('liveROI','$0.00000000');set('roiClaimable','$0.0000');
+    set('rPerSec','$0.00000000');set('rPerMin','$0.000000');
+    set('rPerHr','$0.0000');set('rPerDay','$0.00');set('roiTimer','24:00:00');
+    return;
+  }
+  const perDay=dep*(pct/100),perSec=perDay/86400;
+  set('rPerSec','$'+perSec.toFixed(8));set('rPerMin','$'+(perSec*60).toFixed(6));
+  set('rPerHr','$'+(perSec*3600).toFixed(4));set('rPerDay','$'+perDay.toFixed(2));
+  const updateROI=()=>{
+    const elapsed=Math.max(0,(Date.now()-safeLastClaimMs)/1000);
+    const live=Math.max(pending,elapsed*perSec);
+    set('liveROI','$'+live.toFixed(8));set('roiClaimable','$'+live.toFixed(4));
+  };
+  const updateTimer=()=>{
+    const next=safeLastClaimMs+86400000,r=next-Date.now();
+    const el=$('roiTimer');
+    if(r<=0){if(el){el.textContent='CLAIM NOW';el.className='rt-timer claimable';}}
+    else{const h=Math.floor(r/3600000),m=Math.floor((r%3600000)/60000),s=Math.floor((r%60000)/1000);if(el){el.textContent=`${pad(h)}:${pad(m)}:${pad(s)}`;el.className='rt-timer';}}
+  };
+  updateROI();updateTimer();
+  roiTickerID=setInterval(updateROI,1000);
+  roiTimerID=setInterval(updateTimer,1000);
+}
+
+/* ── BONUS TICKER ── */
+function startBonusTicker(mined,lastBonusMs,nextClaimMs){
+  if(bonusTickerID)clearInterval(bonusTickerID);
+  const safeLastBonusMs=lastBonusMs>0?lastBonusMs:Date.now();
+  const safeNextClaimMs=nextClaimMs>0?nextClaimMs:(safeLastBonusMs+86400000);
+  const perSec=(VIRTUAL_CAP_USD*(VIRTUAL_DAILY_PCT/100))/86400;
+  set('bonusLive','$'+Math.min(mined,VIRTUAL_CAP_USD).toFixed(8));
+  const updateBonus=()=>{
+    const elapsed=Math.max(0,(Date.now()-safeLastBonusMs)/1000);
+    const cycleAmt=Math.min(elapsed*perSec,VIRTUAL_CAP_USD*(VIRTUAL_DAILY_PCT/100));
+    const total=Math.min(mined+cycleAmt,VIRTUAL_CAP_USD);
+    const remaining=Math.max(VIRTUAL_CAP_USD-total,0);
+    const pct=(total/VIRTUAL_CAP_USD)*100;
+    const bf=$('bonusBarFill');if(bf)bf.style.width=pct+'%';
+    set('bonusLive','$'+total.toFixed(8));
+    set('bonusClaimed','$'+total.toFixed(4)+' mined');
+    set('bonusEarned','$'+total.toFixed(8));
+    set('bonusRemaining','$'+remaining.toFixed(8));
+    set('bonusProgressPct',pct.toFixed(2)+'%');
+    const next=safeNextClaimMs,r=next-Date.now();
+    if(r<=0){set('bonusCountdown','✅ $0.50 ready to claim now!');}
+    else{const h=Math.floor(r/3600000),m=Math.floor((r%3600000)/60000),s=Math.floor((r%60000)/1000);set('bonusCountdown',`Next $0.50 claim in: ${pad(h)}:${pad(m)}:${pad(s)}`);}
+  };
+  updateBonus();
+  bonusTickerID=setInterval(updateBonus,1000);
+}
+
+/* ── DEPOSIT CALC ── */
+function calcDeposit(){
+  const v=parseFloat($('depositAmt')?.value)||0;
+  const bd=$('depositBreakdown');
+  if(v<10){if(bd)bd.style.display='none';return;}
+  const realNow=Math.max(_depositUSD,0);
+  const bonusNow=Math.max(_bonusMinedUSD,0);
+  const realAfter=realNow+v;
+  const combinedAfter=realAfter+bonusNow;
+  const bonusUsed=Math.min(bonusNow,Math.max(ACTIVATION_THRESHOLD_USD-realAfter,0));
+  const needAfter=Math.max(MIN_ACTIVATION_USD-realAfter,ACTIVATION_THRESHOLD_USD-combinedAfter,0);
+  const willBeActive=realAfter>=MIN_ACTIVATION_USD&&combinedAfter>=ACTIVATION_THRESHOLD_USD;
+  set('brkRealNow',usd(realNow));
+  set('brkBonusNow',usd(bonusNow));
+  set('brkBonusUse',usd(bonusUsed));
+  set('brkCombined',usd(combinedAfter));
+  set('brkNeed',usd(needAfter));
+  set('brkActiveStatus',willBeActive?'Active after this deposit':'Not active yet');
+  if(bd)bd.style.display='block';
+}
+
+/* ── TX FUNCTIONS ── */
+async function registerUser(){
+  if(!await rw())return;
+  const ref=($('refInput')?.value||'').trim();
+  const fallbackRef=adminWalletAddr&&ethers.utils.isAddress(adminWalletAddr)?adminWalletAddr:ethers.constants.AddressZero;
+  const refAddr=ref&&ethers.utils.isAddress(ref)?ref:fallbackRef;
+  try{showLoad('Registering...','Please confirm in your wallet');
+    const tx=await contract.register(refAddr);showLoad('Confirming...','Transaction submitted');
+    const r=await tx.wait();hideLoad();
+    showSuccess('Registration Complete! 🎉','Your account is registered using BNB gas only. Your $100 free mining bonus is live now, and you can activate your ID anytime with USDT.',r.transactionHash);
+    const registered=await loadAll();
+    showRegisteredView(registered);
+  }catch(e){hideLoad();showError(parseErr(e));}
+}
+
+async function deposit(){
+  if(!await rw())return;
+  const amt=parseFloat($('depositAmt')?.value||0);
+  if(!amt||amt<10){toast('Minimum deposit is $10 USDT','warning');return;}
+  try{
+    const amtWei=toWei(amt);
+    const bal=await usdt.balanceOf(walletAddr);
+    if(bal.lt(amtWei)){toast('Insufficient USDT balance','error');return;}
+    const allow=await usdt.allowance(walletAddr,CONTRACT);
+    if(allow.lt(amtWei)){
+      showLoad('Approving USDT...','Please confirm approval in wallet');
+      const aT=await usdt.approve(CONTRACT,ethers.constants.MaxUint256);await aT.wait();
+      toast('USDT Approved ✅','success');
+    }
+    showLoad('Activating ID with '+usd(amt)+'...','Please confirm in wallet');
+    const tx=await contract.deposit(amtWei);showLoad('Confirming...','');
+    const r=await tx.wait();hideLoad();
+    showSuccess('ID Activated! 🚀',usd(amt)+' deposited in USDT. Your account is now ready for the earning flow.',r.transactionHash);
+    const da=$('depositAmt');if(da){da.value='';calcDeposit();}
+    await loadAll();
+  }catch(e){hideLoad();showError(parseErr(e));}
+}
+
+async function claimROI(){
+  if(!await rw())return;
+  try{showLoad('Claiming ROI...','');const tx=await contract.claimROI();const r=await tx.wait();hideLoad();showSuccess('ROI Claimed! 💰','Your ROI has been added to your withdrawable balance.',r.transactionHash);await loadAll();}
+  catch(e){hideLoad();showError(parseErr(e));}
+}
+
+async function claimBonus(){
+  if(!await rw())return;
+  try{showLoad('Claiming $0.50 bonus...','');const tx=await contract.claimDailyBonus();const r=await tx.wait();hideLoad();showSuccess('Bonus Claimed! 🎁','$0.50 added to your bonus balance.',r.transactionHash);await loadAll();}
+  catch(e){hideLoad();showError(parseErr(e));}
+}
+
+async function withdraw(){
+  if(!await rw())return;
+  try{showLoad('Withdrawing...','');const tx=await contract.withdraw();const r=await tx.wait();hideLoad();showSuccess('Withdrawal Complete! 💸','USDT sent to your wallet (15% fee deducted).',r.transactionHash);await loadAll();}
+  catch(e){hideLoad();showError(parseErr(e));}
+}
+
+async function withdrawPrincipal(){
+  if(!await rw())return;
+  if(!confirm('⚠️ 15% penalty applies and account will reset. Are you sure?'))return;
+  try{showLoad('Withdrawing Principal...','');const tx=await contract.withdrawPrincipal();const r=await tx.wait();hideLoad();showSuccess('Principal Withdrawn','85% returned. Account reset.',r.transactionHash);await loadAll();}
+  catch(e){hideLoad();showError(parseErr(e));}
+}
+
+async function claimFasttrack(){
+  if(!await rw())return;
+  try{showLoad('Claiming FastTrack...','');const tx=await contract.claimFasttrack();const r=await tx.wait();hideLoad();showSuccess('FastTrack Bonus Claimed! ⚡','100% of your deposit returned!',r.transactionHash);await loadAll();}
+  catch(e){hideLoad();showError(parseErr(e));}
+}
+
+async function claimSalary(){
+  if(!await rw())return;
+  try{showLoad('Claiming Salary...','');const tx=await contract.claimSalary();const r=await tx.wait();hideLoad();showSuccess('Salary Claimed! 👑','Monthly salary credited.',r.transactionHash);await loadAll();}
+  catch(e){hideLoad();showError(parseErr(e));}
+}
+
+async function claimRoyalty(){
+  if(!await rw())return;
+  try{showLoad('Claiming Royalty...','');const tx=await contract.claimRoyalty();const r=await tx.wait();hideLoad();showSuccess('Royalty Claimed! 💎','Royalty balance withdrawn.',r.transactionHash);await loadAll();}
+  catch(e){hideLoad();showError(parseErr(e));}
+}
+
+async function transferToUser(){
+  if(!await rw())return;
+  const to=($('txTo')?.value||'').trim(),amt=parseFloat($('txAmt')?.value||0);
+  if(!ethers.utils.isAddress(to)){toast('Invalid recipient address','warning');return;}
+  if(!amt||amt<=0){toast('Enter valid amount','warning');return;}
+  try{showLoad('Sending '+usd(amt)+'...','');const tx=await contract.transferToUser(to,toWei(amt));const r=await tx.wait();hideLoad();showSuccess('Transfer Sent! ✈️',usd(amt)+' sent to '+short(to),r.transactionHash);const ta=$('txTo');if(ta)ta.value='';const tam=$('txAmt');if(tam)tam.value='';await loadAll();}
+  catch(e){hideLoad();showError(parseErr(e));}
+}
+
+/* ── REFERRAL ── */
+function copyRefLink(){
+  const url=`${location.origin}${location.pathname}?ref=${walletAddr||''}`;
+  navigator.clipboard.writeText(url).then(()=>toast('Referral link copied! 🔗','success'));
+}
+function shareWA(){const url=encodeURIComponent(`${location.origin}${location.pathname}?ref=${walletAddr}`);window.open(`https://wa.me/?text=Join AI Meta BNB and get $100 FREE bonus! ${url}`);}
+function shareTG(){const url=encodeURIComponent(`${location.origin}${location.pathname}?ref=${walletAddr}`);window.open(`https://t.me/share/url?url=${url}&text=Join AI Meta BNB and earn up to 1.5% daily ROI + $100 FREE bonus!`);}
+function copyAddr(){navigator.clipboard.writeText(walletAddr||'').then(()=>toast('Address copied','info'));}
+function scrollToId(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+
+/* ── UI HELPERS ── */
+function showLoad(t,m){set('loadingTitle',t);set('loadingMsg',m||'Please wait...');$('loadingModal').classList.add('active');}
+function hideLoad(){$('loadingModal').classList.remove('active');}
+function showSuccess(t,m,hash){
+  set('successTitle',t);set('successMsg',m);
+  const lnk=$('successTxLink');if(lnk){lnk.href=`${BSCSCAN}/tx/${hash}`;lnk.style.display=hash?'block':'none';}
+  $('successModal').classList.add('active');
+}
+function showError(m){set('errorMsg',m);$('errorModal').classList.add('active');}
+function closeModal(id){$(id).classList.remove('active');}
+function toast(msg,type='info'){
+  const c=$('toasts'),t=document.createElement('div');
+  t.className=`toast ${type}`;
+  const icons={success:'✅',error:'❌',info:'ℹ️',warning:'⚠️'};
+  t.innerHTML=`<span class="toast-icon">${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  c.appendChild(t);setTimeout(()=>{t.style.animation='toastIn .4s ease reverse';setTimeout(()=>t.remove(),400);},4500);
+}
+function parseErr(e){
+  const m=e?.reason||e?.data?.message||e?.message||'';
+  if(m.includes('user rejected'))return'Transaction rejected by user.';
+  if(m.includes('insufficient funds'))return'Insufficient BNB for gas fees.';
+  if(m.includes('already registered'))return'This wallet is already registered.';
+  if(m.includes('wait 24h'))return'Please wait 24 hours between ROI claims.';
+  if(m.includes('!active'))return'Deposit $10+ USDT to activate your account.';
+  if(m.includes('low balance'))return'Reward pool is currently low. Try later.';
+  return m.slice(0,120)||'Transaction failed. Try again.';
+}
+async function rw(){if(!walletAddr){toast('Connect your wallet first','warning');return false;}return true;}
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded',()=>{
+  loadGlobal();
+  loadDefaultReferral();
+  if(window.ethereum?.selectedAddress)connectWallet();
+});
+</script>
+</body>
+</html>
